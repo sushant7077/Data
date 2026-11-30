@@ -1,197 +1,160 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>मराठी कुंडली विश्लेषण (Kundali App)</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: #ffffff;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #d9534f;
-            margin-bottom: 5px;
-        }
-        p.subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-        label {
-            font-weight: bold;
-            margin-bottom: 6px;
-            font-size: 14px;
-        }
-        select, button {
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-size: 15px;
-        }
-        button {
-            background-color: #d9534f;
-            color: white;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-            font-size: 16px;
-            margin-top: 10px;
-        }
-        button:hover {
-            background-color: #c9302c;
-        }
-        .result-box {
-            margin-top: 25px;
-            padding: 18px;
-            border-radius: 8px;
-            background-color: #fafafa;
-            border-left: 6px solid #5bc0de;
-            display: none;
-        }
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 4px;
-            color: white;
-            font-weight: bold;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-        .bg-green { background-color: #28a745; }
-        .bg-blue { background-color: #007bff; }
-        .bg-yellow { background-color: #ffc107; color: #222; }
-        .bg-red { background-color: #dc3545; }
-        .section-title {
-            border-bottom: 2px solid #eee;
-            padding-bottom: 8px;
-            margin-top: 25px;
-            color: #2c3e50;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrika Checker - Made by Sushant Joshi</title>
+<style>
+*{box-sizing:border-box;font-family:'Noto Sans Devanagari',Arial,sans-serif}
+body{margin:0;background:#fff8e6;padding:12px}
+h1{text-align:center;color:#7a1f2b;margin:5px;font-size:22px}
+p.sub{text-align:center;color:#666;font-size:13px;margin:0}
+.badge{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px}
+.badge span{background:#7a1f2b;color:#fff;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.badge span:nth-child(2){background:#c9a227;color:#222}
+.wrap{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h3{color:#7a1f2b;border-left:4px solid #c9a227;padding-left:8px;margin:14px 0 6px;font-size:15px}
+label{font-size:12.5px;font-weight:700;display:block;margin-top:9px}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:3px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:#25D366;color:#fff;width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin-top:12px;cursor:pointer}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;color:#fff;font-weight:700;font-size:12px}
+.green{background:#0f9d58}.blue{background:#1a73e8}.yellow{background:#f1c453;color:#222}.red{background:#d93025}
+.result{background:#fffdf5;border:2px solid #c9a227;border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.7}
+.house{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.h{padding:8px;text-align:center;border-radius:8px;font-size:12px;font-weight:700;border:1px solid #eee}
+.kendra{background:#e8f5e9}.trikon{background:#e3f2fd}.trik{background:#fce8e6}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px;border-bottom:1px dashed #eee}
+td:first-child{font-weight:700;color:#7a1f2b}
+.credit{background:#111;color:#f1c453;text-align:center;padding:8px;border-radius:8px;font-size:11px;margin-top:10px}
+</style>
 </head>
 <body>
+<h1>🔯 Patrika Checker</h1>
+<p class="sub">॥ श्री गणेशाय नमः ॥ | 12 Ghare • 9 Graha • Mangal Dosh</p>
+<div class="badge"><span>✦ KENDRA • TRIKON</span><span>★ UCHCHA • NEECH</span><span style="background:#111">Made by Sushant Joshi © 2026</span></div>
 
-<div class="container">
-    <h1>🔮 मराठी कुंडली विश्लेषण</h1>
-    <p class="subtitle">ग्रह, रास आणि घर निवडून शुभ-अशुभ फळ व दोष तपासा</p>
+<div class="wrap">
+<div class="card">
+<h3>१. Janma Mahiti</h3>
+<label>Janma Tarikh</label><input type="date" id="dob">
+<div class="row"><div><label>Janma Vel</label><input type="time" id="tob"></div><div><label>Janma Thikan</label><input id="pob" placeholder="Ex: Harangul, Parbhani"></div></div>
 
-    <h3 class="section-title">१. ग्रहाची स्थिती तपासा</h3>
-    <div class="form-grid">
-        <div class="form-group">
-            <label for="planetSelect">ग्रह निवडा:</label>
-            <select id="planetSelect">
-                <option value="sun">सूर्य (Sun)</option>
-                <option value="moon">चंद्र (Moon)</option>
-                <option value="mars">मंगळ (Mars)</option>
-                <option value="mercury">बुध (Mercury)</option>
-                <option value="jupiter">गुरू (Jupiter)</option>
-                <option value="venus">शुक्र (Venus)</option>
-                <option value="saturn">शनी (Saturn)</option>
-                <option value="rahu">राहू (Rahu)</option>
-                <option value="ketu">केतू (Ketu)</option>
-            </select>
-        </div>
+<h3>२. Graha Nivda - Analysis Sathi</h3>
+<label>Graha</label>
+<select id="graha" onchange="analyze()">
+<option value="Guru">Guru (Brihaspati)</option>
+<option value="Shukra">Shukra</option>
+<option value="Budh">Budh</option>
+<option value="Chandra">Chandra</option>
+<option value="Surya">Surya</option>
+<option value="Mangal">Mangal</option>
+<option value="Shani">Shani</option>
+<option value="Rahu">Rahu</option>
+<option value="Ketu">Ketu</option>
+</select>
+<div class="row"><div><label>Rashi</label><select id="rashi" onchange="analyze()">
+<option>Mesh</option><option>Vrushabh</option><option>Mithun</option><option>Kark</option><option>Simha</option><option>Kanya</option><option>Tula</option><option>Vruschik</option><option>Dhanu</option><option>Makar</option><option>Kumbh</option><option>Meen</option>
+</select></div><div><label>Ghar (1-12)</label><select id="ghar" onchange="analyze()">
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+</select></div></div>
 
-        <div class="form-group">
-            <label for="signSelect">रास निवडा:</label>
-            <select id="signSelect"></select>
-        </div>
+<button class="btn" onclick="analyze()">📱 WhatsApp Format Download</button>
+<div id="out" class="result">Graha nivdun bagha - lagech result yenar...</div>
+</div>
 
-        <div class="form-group">
-            <label for="houseSelect">घर (स्थान) निवडा:</label>
-            <select id="houseSelect"></select>
-        </div>
-    </div>
-
-    <button onclick="runAnalysis()">विश्लेषण पाहा (Check Result)</button>
-
-    <div id="planetResult" class="result-box"></div>
-
-    <h3 class="section-title">२. मंगळ दोष आणि साडेसाती तपासा</h3>
-    <div class="form-grid">
-        <div class="form-group">
-            <label for="marsSign">मंगळाची रास:</label>
-            <select id="marsSign"></select>
-        </div>
-        <div class="form-group">
-            <label for="marsHouse">मंगळाचे घर:</label>
-            <select id="marsHouse"></select>
-        </div>
-        <div class="form-group">
-            <label for="birthMoonSign">तुमची जन्मरास (चंद्र रास):</label>
-            <select id="birthMoonSign"></select>
-        </div>
-        <div class="form-group">
-            <label for="currentSaturnSign">सध्याचा गोचर शनी रास:</label>
-            <select id="currentSaturnSign"></select>
-        </div>
-    </div>
-
-    <button onclick="checkDoshas()" style="background-color: #2c3e50;">दोष आणि साडेसाती तपासा</button>
-
-    <div id="doshaResult" class="result-box"></div>
+<div class="card">
+<h3>३. 12 Ghare - Kendra / Trikon / Trik</h3>
+<div class="house" id="houses"></div>
+<h3>४. Rashi Nusar Graha Chi Takad</h3>
+<table id="powerTable"></table>
+<h3>५. Mangal Dosh Check</h3>
+<div id="mangalBox" class="result">Mangal nivdun Ghar badla - Dosh aahe ka te kalel.</div>
+<div class="credit">✦ <b>Patrika Checker - Digital & Standard</b> ✦<br>Created by <b>Sushant Joshi</b> | © 2026 All Rights Reserved</div>
+</div>
 </div>
 
 <script>
-    const kundaliData = {
-        zodiac_signs: {
-            1: { name_mr: "मेष", lord: "mars" },
-            2: { name_mr: "वृषभ", lord: "venus" },
-            3: { name_mr: "मिथुन", lord: "mercury" },
-            4: { name_mr: "कर्क", lord: "moon" },
-            5: { name_mr: "सिंह", lord: "sun" },
-            6: { name_mr: "कन्या", lord: "mercury" },
-            7: { name_mr: "तूळ", lord: "venus" },
-            8: { name_mr: "वृश्चिक", lord: "mars" },
-            9: { name_mr: "धनु", lord: "jupiter" },
-            10: { name_mr: "मकर", lord: "saturn" },
-            11: { name_mr: "कुंभ", lord: "saturn" },
-            12: { name_mr: "मीन", lord: "jupiter" }
-        },
-        houses: {
-            1: { name_mr: "प्रथम स्थान (लग्न)", represents_mr: "स्वभाव, व्यक्तिमत्त्व, शरीरयष्टी आणि आरोग्य." },
-            2: { name_mr: "द्वितीय स्थान (धन)", represents_mr: "साठवलेली संपत्ती, बँक बॅलन्स, कुटुंब आणि वाणी." },
-            3: { name_mr: "तृतीय स्थान (पराक्रम)", represents_mr: "धाडस, मेहनत, लहान भावंडे आणि जवळचे प्रवास." },
-            4: { name_mr: "चतुर्थ स्थान (सुख)", represents_mr: "आई, घर, जमीनजुमला, वाहन सुख आणि मनःशांती." },
-            5: { name_mr: "पंचम स्थान (विद्या)", represents_mr: "शिक्षण, बुद्धिमत्ता, प्रेमसंबंध, कला आणि संतती." },
-            6: { name_mr: "षष्ठ स्थान (रिपू/रोग)", represents_mr: "आजारपण, शत्रू, कर्ज आणि स्पर्धा परीक्षा." },
-            7: { name_mr: "सप्तम स्थान (विवाह)", represents_mr: "जोडीदार, वैवाहिक जीवन आणि व्यवसाय भागीदारी." },
-            8: { name_mr: "अष्टम स्थान (आयुष्य)", represents_mr: "आयुर्मान, अचानक घडणाऱ्या घटना आणि संकटे." },
-            9: { name_mr: "नवम स्थान (भाग्य)", represents_mr: "नशीब, धर्म, उच्च शिक्षण, वडील आणि लांबचे प्रवास." },
-            10: { name_mr: "दशम स्थान (कर्म)", represents_mr: "करिअर, नोकरी, व्यवसाय आणि मानसन्मान." },
-            11: { name_mr: "एकादश स्थान (लाभ)", represents_mr: "उत्पन्नाचे मार्ग, आर्थिक नफा आणि इच्छापूर्ती." },
-            12: { name_mr: "द्वादश स्थान (व्यय)", represents_mr: "खर्च, नुकसान, परदेश वास्तव्य आणि मोक्ष." }
-        },
-        planets: {
-            sun: { name_mr: "सूर्य", own_signs:, exalted_sign: 1, debilitated_sign: 7, good_houses:, bad_houses:, exalted_text_mr: "सूर्य उच्च राशीत (मेष) आहे. सरकारी काम, नोकरी आणि उच्च पदासाठी अत्यंत शुभ.", debilitated_text_mr: "सूर्य नीच राशीत (तूळ) आहे. आत्मविश्वास कमी राहू शकतो, वडिलांशी मतभेद टाळावेत." },
-            moon: { name_mr: "चंद्र", own_signs:, exalted_sign: 2, debilitated_sign: 8, good_houses:, bad_houses:, exalted_text_mr: "चंद्र उच्च राशीत (वृषभ) आहे. मन शांत राहील आणि आईचे उत्तम सुख मिळेल.", debilitated_text_mr: "चंद्र नीच राशीत (वृश्चिक) आहे. मानसिक ताण आणि अस्थिरता जाणवू शकते." },
-            mars: { name_mr: "मंगळ", own_signs:, exalted_sign: 10, debilitated_sign: 4, good_houses:, bad_houses:, exalted_text_mr: "मंगळ उच्च राशीत (मकर) आहे. धाडस, ऊर्जा आणि जमीनजुमल्याच्या कामात मोठे यश मिळेल.", debilitated_text_mr: "मंगळ नीच राशीत (कर्क) आहे. रागावर नियंत्रण ठेवावे, कामात घाई करू नये." },
-            mercury: { name_mr: "बुध", own_signs:, exalted_sign: 6, debilitated_sign: 12, good_houses:, bad_houses:, exalted_text_mr: "बुध उच्च राशीत (कन्या) आहे. बुद्धिमत्ता, व्यापार आणि संवाद कौशल्यात मोठी प्रगती होईल.", debilitated_text_mr: "बुध नीच राशीत (मीन) आहे. आर्थिक व्यवहार आणि निर्णय घेताना काळजी घ्यावी." },
-            jupiter: { name_mr: "गुरू", own_signs:, exalted_sign: 4, debilitated_sign: 10, good_houses:, bad_houses:, exalted_text_mr: "गुरू उच्च राशीत (कर्क) आहे. ज्ञान, धन आणि नशिबाची उत्तम साथ मिळेल.", debilitated_text_mr: "गुरू नीच राशीत (मकर) आहे. मोठ्यांचे मार्गदर्शन घ्यावे आणि कष्टावर विश्वास ठेवावा." },
-            venus: { name_mr: "शुक्र", own_signs:, exalted_sign: 12, debilitated_sign: 6, good_houses:, bad_houses:, exalted_text_mr: "शुक्र उच्च राशीत (मीन) आहे. वैवाहिक सुख, कला आणि भौतिक ऐषोआराम मिळेल.", debilitated_text_mr: "शुक्र नीच राशीत (कन्या) आहे. जोडीदाराशी संवाद साधताना समजूतदारपणा ठेवावा." },
-            saturn: { name_mr: "शनी", own_signs:, exalted_sign: 7, debilitated_sign: 1, good_houses:, bad_houses:, exalted_text_mr: "शनी उच्च राशीत (तूळ) आहे. मेहनतीचे मोठे फळ मिळेल आणि स्थिर यश प्राप्त होईल.", debilitated_text_mr: "शनी नीच राशीत (मेष) आहे. कामात विलंब होऊ शकतो, संयम आणि शिस्त पाळावी." },
-            rahu: { name_mr: "राहू", own_signs:, exalted_sign: 2, debilitated_sign: 8, good_houses:, bad_houses:, exalted_text_mr: "राहू उच्च राशीत (वृषभ) आहे. अचानक धनलाभ आणि परदेश संबंधांतून फायदा होऊ शकतो.", debilitated_text_mr: "राहू नीच राशीत (वृश्चिक) आहे. भ्रम आणि चुकीच्या संगतीपासून दूर राहावे." },
+// ५. JSON DATA STRUCTURE - 12 Rashi, 12 Ghare, 9 Graha
+const DATA = {
+  graha: {
+    Guru: {swa:["Dhanu","Meen"], uchcha:"Kark", neech:"Makar", type:"Shubh"},
+    Shukra: {swa:["Vrushabh","Tula"], uchcha:"Meen", neech:"Kanya", type:"Shubh"},
+    Budh: {swa:["Mithun","Kanya"], uchcha:"Kanya", neech:"Meen", type:"Shubh"},
+    Chandra: {swa:["Kark"], uchcha:"Vrushabh", neech:"Vruschik", type:"Shubh"},
+    Surya: {swa:["Simha"], uchcha:"Mesh", neech:"Tula", type:"Pap"},
+    Mangal: {swa:["Mesh","Vruschik"], uchcha:"Makar", neech:"Kark", type:"Pap"},
+    Shani: {swa:["Makar","Kumbh"], uchcha:"Tula", neech:"Mesh", type:"Pap"},
+    Rahu: {swa:[], uchcha:"Vrushabh", neech:"Vruschik", type:"Pap"},
+    Ketu: {swa:[], uchcha:"Vruschik", neech:"Vrushabh", type:"Pap"}
+  },
+  kendra:[1,4,7,10], trikon:[1,5,9], trik:[6,8,12],
+  shubhBest:[1,4,7,10,1,5,9], papBest:[3,6,10,11]
+};
+
+function analyze(){
+  let g = document.getElementById('graha').value;
+  let r = document.getElementById('rashi').value;
+  let h = parseInt(document.getElementById('ghar').value);
+  let info = DATA.graha[g];
+  let status="", cls="", fal="";
+  // ६. LOGIC - Uchcha / Swa / Neech / Sam
+  if(r === info.uchcha){ status="UCHCHA - Ati Shubh"; cls="green"; fal="Graha khup takadvan aahe. Uttam yash, paisa, maan-sanman milnar."; }
+  else if(info.swa.includes(r)){ status="SWAGRUHI - Shubh"; cls="blue"; fal="Graha swatachya gharat aahe. Sthir, changle fal denar."; }
+  else if(r === info.neech){ status="NEECH - Kamjor"; cls="red"; fal="Graha kamjor aahe. Kalji ghya, upay karave lagtil."; }
+  else { status="SAM - Madhyam"; cls="yellow"; fal="Graha samanya sthitit aahe. Madhyam fal milnar."; }
+
+  // Ghar Fal
+  let gharFal = "";
+  if(DATA.kendra.includes(h)) gharFal += "Kendra Ghar (1,4,7,10) - Shubh. ";
+  if(DATA.trikon.includes(h)) gharFal += "Trikon Ghar (1,5,9) - Ati Shubh. ";
+  if(DATA.trik.includes(h)) gharFal += "Trik Ghar (6,8,12) - Kashtadayak. ";
+  if(info.type==="Shubh" && [1,4,7,10,5,9].includes(h)) gharFal += "<br>✅ Shubh Graha Shubh Gharat - Uttam!";
+  if(info.type==="Pap" && [3,6,10,11].includes(h)) gharFal += "<br>✅ Pap Graha 3,6,10,11 madhe - Uttam Yash!";
+
+  document.getElementById('out').innerHTML = `<b>${g} Graha - ${r} Rashi - ${h} ve Ghar</b><br><span class="tag ${cls}">${status}</span><br>${fal}<br><br><b>Ghar Fal:</b><br>${gharFal}`;
+
+  // ७. MANGAL DOSH LOGIC
+  let mBox = document.getElementById('mangalBox');
+  if(g==="Mangal"){
+    if([1,4,7,8,12].includes(h)){
+      if(["Mesh","Vruschik","Makar"].includes(r)){
+        mBox.innerHTML = `🟢 <b>MANGAL DOSH BHANG!</b><br>Mangal ${h} vya gharat aahe pan ${r} rashit aslyane Dosh Bhang hoto. Kalji nako!`;
+        mBox.style.borderColor="#0f9d58";
+      } else {
+        mBox.innerHTML = `🔴 <b>MANGAL DOSH AAHE!</b><br>Mangal ${h} vya gharat aahe. Vivahamadhe kalji ghya, patrika jodun bagha.`;
+        mBox.style.borderColor="#d93025";
+      }
+    } else {
+      mBox.innerHTML = `🟢 <b>MANGAL DOSH NAHI!</b><br>Mangal ${h} vya gharat aahe - Dosh nahi.`;
+      mBox.style.borderColor="#0f9d58";
+    }
+  } else {
+    mBox.innerHTML = `Mangal Dosh check karaycha asel tar Graha madhe <b>Mangal</b> nivda.`;
+  }
+}
+
+// 12 Ghare Render
+let hHtml="";
+for(let i=1;i<=12;i++){
+  let c=""; let label=i+" ve Ghar";
+  if(DATA.kendra.includes(i)) c="kendra", label+=" • Kendra";
+  if(DATA.trikon.includes(i)) c="trikon", label+=" • Trikon";
+  if(DATA.trik.includes(i)) c="trik", label+=" • Trik";
+  hHtml+=`<div class="h ${c}">${label}</div>`;
+}
+document.getElementById('houses').innerHTML=hHtml;
+
+// Power Table
+let pHtml="";
+for(let g in DATA.graha){
+  pHtml+=`<tr><td>${g}</td><td>Uchcha: ${DATA.graha[g].uchcha} | Neech: ${DATA.graha[g].neech} | Swa: ${DATA.graha[g].swa.join(", ")||"-"}</td></tr>`;
+}
+document.getElementById('powerTable').innerHTML=pHtml;
+analyze();
+</script>
+</body>
+</html>
